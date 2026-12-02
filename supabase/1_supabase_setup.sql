@@ -21,7 +21,7 @@ create table if not exists public.docs (
   owner      uuid        references auth.users(id) on delete set null,
   updated_at timestamptz not null default now(),
   primary key (col, id),
-  constraint docs_col_ok  check (col in ('chars','rooms','tools','guestbook','requests','tips','reviews')),
+  constraint docs_col_ok  check (col in ('chars','rooms','tools','guestbook','requests','tips','reviews','library')),
   constraint docs_id_ok   check (char_length(id) between 1 and 200),
   constraint docs_size_ok check (pg_column_size(data) < 262144)
 );
