@@ -390,6 +390,17 @@ button.pill.gyul-pill:hover{background:#ffe2bf}
 .mk-peer{display:flex;gap:8px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 10px}
 .mk-peer-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px;align-items:flex-start}
 .mk-peer-main p{margin:0;font-size:13.5px;line-height:1.5;white-space:pre-line;word-break:break-word}
+.wel-list{display:flex;flex-direction:column;gap:8px;margin:4px 0 2px}
+.wel-pick{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:11px 13px;border:1px solid var(--line);border-radius:10px;background:#fff;text-decoration:none;color:inherit}
+.wel-pick:hover,.wel-pick:focus-visible{border-color:#e8912d;background:#fff8ee}
+.wel-pick b{font-size:14.5px}
+.wel-pick span{grid-column:1;font-size:13px;color:#5b6570;line-height:1.5}
+.wel-pick em{grid-column:2;grid-row:1/3;align-self:center;font-style:normal;font-size:13px;font-weight:700;color:#c96f0e;white-space:nowrap}
+.mk-kit-hard{margin-top:4px;border:1px dashed var(--line);border-radius:10px;padding:10px 12px;background:#fffdf8}
+.mk-kit-hard>summary{cursor:pointer;font-size:14px;font-weight:700;color:#8a4b12}
+.mk-kit-hard>.mk-tlist{margin-top:10px}
+.cat-btn.fav-btn{color:#8a6500}
+.cat-btn.fav-btn.on{background:#fff8d6;border-color:#c99d12;color:#8a6500}
 .mk-kit-intro{display:flex;flex-direction:column;gap:8px;background:#fff}
 .mk-kit-intro p{margin:0;font-size:13.5px;line-height:1.6}
 .mk-words summary,.mk-kit-more summary{cursor:pointer;font-size:13px;color:#2f6e2c;font-weight:700}
@@ -2107,7 +2118,7 @@ const CATS=[
   {id:'promo',name:'홍보·디자인', desc:'카드뉴스, SNS 문구, 홍보물 아이디어 도구', furn:'easel', x:83, y:88}
 ];
 const catById=Object.fromEntries(CATS.map(c=>[c.id,c]));
-const TABS=[{id:'home',name:'홈'},{id:'room',name:'미니룸'},{id:'diary',name:'다이어리'},{id:'tools',name:'AI도구'},{id:'fav',name:'즐겨찾기'},{id:'tips',name:'꿀팁'},{id:'maker',name:'AI공방'},{id:'floor2',name:'🌱 2층'}];
+const TABS=[{id:'home',name:'홈'},{id:'room',name:'미니룸'},{id:'diary',name:'다이어리'},{id:'tools',name:'AI도구'},{id:'tips',name:'꿀팁'},{id:'maker',name:'AI공방'},{id:'floor2',name:'🌱 2층'}];
 const T0=Date.UTC(2026,10,10,0,0);
 const SAMPLE_TAGS={'sample-01':['공문','기안','문서작성'],'sample-02':['보도자료','홍보','문서작성'],'sample-03':['회의록','요약'],'sample-04':['민원','답변'],'sample-05':['민원','분류'],'sample-06':['공장설립','인허가','협의'],'sample-07':['법령','요약'],'sample-08':['계약','수의계약'],'sample-09':['계약','예산','산출내역'],'sample-10':['엑셀','데이터'],'sample-11':['공모전','심사'],'sample-12':['카드뉴스','홍보'],'sample-13':['SNS','홍보']};
 const DEMO_TOOLS=[
@@ -2262,7 +2273,7 @@ function isDead(t){const x=t&&t.builtin?healthOf(t._kit?'kit-'+t.id:t.id):null;r
 function healthChip(id){const x=healthOf(id);if(!x)return null;const u=HEALTH_UI[x.st];const d=String(HEALTH.checked||'').replace(/-/g,'.');return h('span',{class:'chip hc-'+(u.cls||'na')+(u.cls==='ok'||u.cls==='warn'?' '+u.cls:''),title:(x.note?x.note+' · ':'')+(d?d+' 자동 점검':''),text:u.text});}
 function healthNote(id){const x=healthOf(id);if(!x||!x.note||x.st==='ok')return null;return h('p',{class:'health-note hn-'+x.st,text:(x.st==='dead'?'⛔ ':x.st==='warn'?'⚠ ':'❔ ')+x.note+(HEALTH.checked?` (${String(HEALTH.checked).replace(/-/g,'.')} 점검)`:'')});}
 const withExt=list=>{const ids=new Set(list.map(t=>t.id));return list.concat(EXT_TOOLS.filter(t=>!ids.has(t.id)));};
-const TIPS=['평상을 누르면 앉아요. 동료랑 같이 앉으면 수다 중…이 떠요!','바닥을 누르면 캐릭터가 걸어가요.','별(☆)을 누른 도구는 즐겨찾기 탭에 모여요.','개인정보를 넣는 도구는 꼭 확인하고 쓰세요.','쓸 만한 도구를 만들었다면 "도구 올리기"로 나눠 주세요.','벽 포스트잇에 오늘의 한마디를 붙여 보세요. 하루 지나면 떨어져요…','오늘의 투표판도 눌러 보세요. 결과가 궁금하지 않ㄴㅑ….','돌하르방한테 말 걸어 봤어요? 혼저 옵서예~','한마디 칸에 /도움 이라고 써 보세요.','벽시계가 뭔가 알려 줄지도 몰라요…','귤나무는 흔들라고 있는 거예요.','쥬크박스에서 BGM도 틀어 보세요... 그 시절 감성 충전....♬','퍼가요~♡ 는... 별(☆)을 누르면 돼요...^^','도토리는... 이제 귤이ㅇㅑ.... 세월 참 빠르ㄷㅏ....','한마디 칸에 /감성 하고 아무 말이나 써 보세요... 그때로 돌아갈 거ㅇㅑ....','귤을 모으면 벽에 붙은 귤 가게에서 숨은 아이템을 살 수 있어요.'];
+const TIPS=['평상을 누르면 앉아요. 동료랑 같이 앉으면 수다 중…이 떠요!','바닥을 누르면 캐릭터가 걸어가요.','별(☆)을 누른 도구는 AI도구 탭의 「★ 즐겨찾기」에 모여요.','개인정보를 넣는 도구는 꼭 확인하고 쓰세요.','쓸 만한 도구를 만들었다면 "도구 올리기"로 나눠 주세요.','벽 포스트잇에 오늘의 한마디를 붙여 보세요. 하루 지나면 떨어져요…','오늘의 투표판도 눌러 보세요. 결과가 궁금하지 않ㄴㅑ….','돌하르방한테 말 걸어 봤어요? 혼저 옵서예~','한마디 칸에 /도움 이라고 써 보세요.','벽시계가 뭔가 알려 줄지도 몰라요…','귤나무는 흔들라고 있는 거예요.','쥬크박스에서 BGM도 틀어 보세요... 그 시절 감성 충전....♬','퍼가요~♡ 는... 별(☆)을 누르면 돼요...^^','도토리는... 이제 귤이ㅇㅑ.... 세월 참 빠르ㄷㅏ....','한마디 칸에 /감성 하고 아무 말이나 써 보세요... 그때로 돌아갈 거ㅇㅑ....','귤을 모으면 벽에 붙은 귤 가게에서 숨은 아이템을 살 수 있어요.'];
 
 /* ---------- 도우미 ---------- */
 const $=s=>document.querySelector(s);
@@ -3071,7 +3082,7 @@ function setTab(id){
   if(editing)stopEdit(false);
   if(id!=='tools')partOnly=false;
   tab=id;closeModal();kindFilter='all';
-  tabsEl.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',String(b.id==='tab-'+id)));
+  tabsEl.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',String(b.id==='tab-'+(id==='fav'?'tools':id))));
   $('#search').value='';
   renderView();
   const sel=$('#tab-'+id);if(sel&&sel.scrollIntoView)sel.scrollIntoView({block:'nearest',inline:'nearest'});
@@ -3248,7 +3259,7 @@ function openCreator(first){
     catch(x){btn.disabled=false;if(x&&x.code==='forbidden')canWrite=false;err.textContent=errMsg(x,'캐릭터를 저장할');return;}
     closeModal();renderAll();sendPresence();
     bubble(meEl,cur?'새 모습 어때요?':'안녕하세요! '+nick+'입니다',5000);
-    if(!cur){toast('광장에 입장했어요!');setTimeout(startTut,800);}
+    if(!cur){toast('광장에 입장했어요!');setTimeout(offerFirstTut,700);}
   });
   openModal(cur?'캐릭터 꾸미기':'내 캐릭터 만들기',f,cur?null:'광장에서 쓸 캐릭터를 만들어 주세요. 언제든 다시 꾸밀 수 있어요.',true);
 }
@@ -3356,10 +3367,12 @@ function renderList(){
   else if(tab==='search'){list=tools.slice();title='🔎 검색 결과';desc='모든 분류에서 찾았어요. 도구 이름, 설명, 태그를 함께 봐요.';canAdd=false;}
   else{const c=catById[subCat];list=c?tools.filter(t=>t.cat===subCat):tools.slice();title='🧰 AI 도구'+(c?' · '+c.name:'');desc=c?c.desc:'분류를 골라 보거나, 형태별로 걸러 보세요. 도구가 늘어나면 분류도 계속 늘어나요.';
     if(partOnly){list=list.filter(t=>t.builtin&&t.part);title='🧩 고쳐 쓰기 좋은 파츠'+(c?' · '+c.name:'');desc='다른 기관이 만든 도구 중, 우리 시 기준만 바꿔 끼우면 쓸 수 있는 것들이에요. 카드의 「🧩 내 업무에 맞게 고치기」를 누르면 세 단계로 안내해요.';}}
-  const cc=$('#catChips');cc.hidden=tab!=='tools';
+  const cc=$('#catChips');cc.hidden=tab!=='tools'&&tab!=='fav';
+  if(tab==='fav')cc.replaceChildren(h('button',{type:'button',class:'cat-btn',onclick:()=>setTab('tools')},'← AI 도구 전체'),h('button',{type:'button',class:'cat-btn fav-btn on','aria-pressed':'true'},'★ 즐겨찾기 ',h('small',{text:String(list.length)})));
   const nPart=tools.filter(t=>t.builtin&&t.part).length;
   if(tab==='tools')cc.replaceChildren(...[['all','전체',tools.length],...CATS.map(c=>[c.id,c.name,tools.filter(t=>t.cat===c.id).length])].map(([k,l,n])=>h('button',{type:'button',class:'cat-btn'+(subCat===k?' on':''),'aria-pressed':String(subCat===k),onclick:()=>{subCat=k;kindFilter='all';$('#search').value='';renderList();}},h('span',{text:l}),h('b',{text:String(n)}))));
   if(tab==='tools'&&nPart)cc.append(h('button',{type:'button',class:'cat-btn part-btn'+(partOnly?' on':''),'aria-pressed':String(partOnly),title:'우리 시 기준만 바꿔 끼우면 쓸 수 있는 도구만 보기',onclick:()=>{partOnly=!partOnly;renderList();}},h('span',{text:'🧩 고쳐 쓰기 파츠'}),h('b',{text:String(nPart)})));
+  if(tab==='tools')cc.append(h('button',{type:'button',class:'cat-btn fav-btn',title:'별(☆)을 누른 도구만 모아 보기',onclick:()=>setTab('fav')},'★ 즐겨찾기 ',h('small',{text:String(myFavs().length)})));
   const base=list;
   $('#kindChips').replaceChildren(...[['all','전체'],...Object.entries(KINDS).map(([k,v])=>[k,v.icon+' '+v.name])].map(([k,l])=>{const n=k==='all'?base.length:base.filter(t=>kindOf(t)===k).length;return (n||k==='all'||kindFilter===k)?h('button',{type:'button',class:'chip-btn'+(kindFilter===k?' on':''),text:`${l} ${n}`,onclick:()=>{kindFilter=k;renderList();}}):null;}).filter(Boolean));
   if(kindFilter!=='all')list=list.filter(t=>kindOf(t)===kindFilter);
@@ -4371,6 +4384,11 @@ async function finishTut(){
   }else{saveTut({done:true});toast('튜토리얼을 다시 봤어요. 보상은 처음 한 번만 드려요 🍊');}
   bubble(npc,'이제 진짜 탐라 AI 주민이에요 🌱',6000);
 }
+function offerFirstTut(){
+  openModal('광장에 들어왔어요 🌱',h('div',{class:'form'},
+    h('p',{text:'귤이가 1~2분 동안 광장, AI 도구, 미니룸, 귤 가게를 한 바퀴 안내해 줄 수 있어요. 끝까지 보면 새싹 머리핀을 드려요.'}),
+    h('div',{class:'modal-actions'},h('button',{type:'button',class:'btn',text:'나중에 볼게요',onclick:()=>{closeModal();toast('귤이를 누르면 언제든 안내를 볼 수 있어요');}}),h('button',{type:'button',class:'btn primary',text:'안내 받기',onclick:()=>{closeModal();startTut();}}))),null,true);
+}
 function offerTut(){
   openModal('귤이 가이드',h('div',{class:'form'},
     h('p',{text:'처음 왔을 때 보여 드린 튜토리얼을 다시 볼까요? 2분이면 광장, AI 도구, 미니룸, 귤 가게까지 한 바퀴 돌아요.'}),
@@ -4766,7 +4784,9 @@ function renderKit(body){
   mk.kitLv=mk.kitLv||'all';
   const lvChips=h('div',{class:'pal-cats'},[['all','전체'],['easy',KIT_LV.easy.n],['mid',KIT_LV.mid.n],['hard',KIT_LV.hard.n]].filter(([k])=>k==='all'||MK_KIT.some(x=>x.lv===k)).map(([k,l])=>
     h('button',{type:'button',class:'chip-btn'+(mk.kitLv===k?' on':''),'aria-pressed':String(mk.kitLv===k),onclick:()=>{mk.kitLv=k;renderMaker();}},`${l} `,h('b',{text:String(k==='all'?MK_KIT.length:MK_KIT.filter(x=>x.lv===k).length)}))));
-  const list=MK_KIT.filter(x=>mk.kitLv==='all'||x.lv===mk.kitLv);
+  const showAll=mk.kitLv==='all',LVO={easy:0,mid:1,hard:2};
+  const list=MK_KIT.filter(x=>showAll?x.lv!=='hard':x.lv===mk.kitLv).sort((a,b)=>LVO[a.lv]-LVO[b.lv]);
+  const hardList=showAll?MK_KIT.filter(x=>x.lv==='hard'):[];
   body.append(
     h('div',{class:'box mk-kit-intro'},
       h('h3',{text:'🧰 여기는 "재료 창고"예요'}),
@@ -4776,6 +4796,7 @@ function renderKit(body){
     h('div',{class:'q-head'},h('b',{text:'난이도로 골라 보기'}),h('span',{class:'note',text:'🟢 바로 · 🟡 앱 설정 · 🔴 설치 필요'})),
     lvChips,
     h('div',{class:'mk-tlist'},list.length?list.map(kitCard):h('p',{class:'empty',text:'이 난이도의 재료는 아직 없어요.'})),
+    hardList.length?h('details',{class:'mk-kit-hard'},h('summary',{},'🔴 프로그램 설치가 필요한 재료 ',h('b',{text:String(hardList.length)}),'개 더 보기',h('span',{class:'note',text:' · 명령 창이나 Claude Code를 써 본 분께 맞아요'})),h('div',{class:'mk-tlist'},hardList.map(kitCard))):null,
     h('p',{class:'note',text:'여기 있는 재료는 대부분 개인이나 다른 기관이 공개한 것이라 우리 기관의 보안 검증을 거치지 않았어요. 실제 업무 자료로 쓰기 전에는 꼭 한 번 더 확인해 주세요.'}));
 }
 function kitCard(x){
@@ -7314,9 +7335,30 @@ async function boot(){
   if(be.watchPrivate)be.watchPrivate('diary',v=>{privDiary=(v&&Array.isArray(v.list))?v.list.filter(x=>x&&typeof x.id==='string').slice(-60):[];if(tab==='diary')renderDiary();},()=>{});
   renderAll();
 }
+/* 첫 방문 환영 카드: 캐릭터 없이도 바로 도구부터 써 보게 */
+const WELCOME_PICKS=[
+  ['ext-onmunseo','결재 올리기 전 오타·날짜·금액 점검, 한글 문서 열기'],
+  ['ext-rhwp','한글 프로그램 없는 PC·휴대폰에서 HWP 파일 열기'],
+  ['ext-jeju-contract','수의계약·일반지출 절차를 단계별로 따라가기 (제주시 제작)']
+];
+function welcomeSeen(){try{return localStorage.getItem('tamra-welcome-v1')==='1';}catch(e){return false;}}
+function markWelcome(){try{localStorage.setItem('tamra-welcome-v1','1');}catch(e){}}
+function openWelcome(){
+  markWelcome();
+  const picks=WELCOME_PICKS.map(([id,why])=>{const t=EXT_TOOLS.find(x=>x.id===id);return t&&!isDead({...t,builtin:true})&&safeUrl(t.url)?{t,why}:null;}).filter(Boolean);
+  const list=h('div',{class:'wel-list'},picks.map(({t,why})=>h('a',{class:'wel-pick act-use','data-tool':t.id,href:safeUrl(t.url),target:'_blank',rel:'noopener noreferrer'},
+    h('b',{text:str(t.name,40)}),h('span',{text:why}),h('em',{text:'열기 ↗'}))));
+  openModal('어서 오세요! 탐라 AI 홈피예요',h('div',{class:'form'},
+    h('p',{text:'공무원들이 만든 AI 도구를 모아 둔 곳이에요. 가입이나 설치 없이 바로 써 볼 수 있는 것부터 골라 놨어요.'}),
+    list,
+    h('div',{class:'modal-actions'},
+      h('button',{type:'button',class:'btn',text:'도구 전체 보기',onclick:()=>{closeModal();setTab('tools');}}),
+      h('button',{type:'button',class:'btn primary',text:'캐릭터 만들고 광장 들어가기',onclick:()=>{closeModal();openCreator(true);}})),
+    h('p',{class:'note',text:'캐릭터는 나중에 만들어도 돼요. 광장·미니룸·귤처럼 같이 노는 기능을 쓸 때 만들면 돼요. 프로필의 「캐릭터 만들기」를 누르면 언제든 시작해요.'})),null,true);
+}
 function afterChars(){
   const d=chars[myId];
-  if(!d){openCreator(true);return;}
+  if(!d){if(!welcomeSeen())openWelcome();return;}
   if(d.lastSeen!==TODAY&&canWrite)writeChar(()=>Backend.updateMyChar({lastSeen:TODAY})).catch(()=>{});
   if(isOwner&&canWrite&&Backend.shared&&!d.masterGift){
     clearTimeout(gyulT);const add=gyulAdd;
