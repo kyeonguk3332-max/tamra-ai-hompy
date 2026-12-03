@@ -1,0 +1,20 @@
+# Supabase 무료 요금제는 7일 동안 접속이 없으면 잠들어요.
+# 이틀에 한 번 웹사이트와 똑같은 방식으로 서버에 한 번 다녀와서 잠들지 않게 해요.
+# (공개 키만 써요. 이 키는 index.html에도 들어 있는 공개용 키예요.)
+name: keep-awake
+on:
+  schedule:
+    - cron: '17 23 */2 * *'   # 한국 시간 이틀에 한 번 아침 8시 17분쯤
+  workflow_dispatch: {}
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 서버 다녀오기
+        run: |
+          URL=https://tgpmdkmzreiopkebyhsd.supabase.co
+          KEY=sb_publishable_ikXaQmHGyGtXHo9lcUevaQ_0ZGlMkgm
+          code=$(curl -s -o /dev/null -w '%{http_code}' "$URL/auth/v1/health" -H "apikey: $KEY")
+          echo "auth health: $code"
+          curl -s -o /dev/null -w 'rest: %{http_code}\n' "$URL/rest/v1/docs?select=col&limit=1" -H "apikey: $KEY" -H "Authorization: Bearer $KEY"
+          if [ "$code" != "200" ]; then echo "::error::서버가 응답하지 않아요($code). Supabase 대시보드에서 Restore를 눌러 주세요."; exit 1; fi
